@@ -1,0 +1,246 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #080e1d;
+  color: #dde3f0;
+  min-height: 100vh;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  background: #0c1428;
+  border-bottom: 1px solid #1a2a45;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.navbar-brand span { color: #3b9eff; }
+
+.navbar-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.navbar-links a {
+  color: #8a97b0;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.navbar-links a:hover { color: #dde3f0; background: #1a2a45; }
+.navbar-links a.active { color: #ffffff; background: #1e3460; }
+
+/* ── Page shell ─────────────────────────────────────────────── */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.3px;
+}
+
+/* ── Home page ──────────────────────────────────────────────── */
+.home-hero {
+  text-align: center;
+  padding: 3rem 0 2rem;
+}
+
+.home-hero h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.home-hero h1 span { color: #3b9eff; }
+
+.home-hero p {
+  margin-top: 0.75rem;
+  color: #8a97b0;
+  font-size: 1rem;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.home-card {
+  background: #0c1428;
+  border: 1px solid #1a2a45;
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, transform 0.1s;
+  display: block;
+}
+
+.home-card:hover { border-color: #3b9eff; transform: translateY(-2px); }
+.home-card-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+.home-card h2 { font-size: 1.05rem; font-weight: 600; color: #ffffff; }
+.home-card p { margin-top: 0.3rem; font-size: 0.85rem; color: #8a97b0; }
+
+/* ── Card / section wrapper ─────────────────────────────────── */
+.card {
+  background: #0c1428;
+  border: 1px solid #1a2a45;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid #1a2a45;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-header-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #3b9eff;
+}
+
+/* ── Standings table ────────────────────────────────────────── */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.standings-table th {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5a6a85;
+  background: #090f1e;
+  border-bottom: 1px solid #1a2a45;
+}
+
+.standings-table th.num,
+.standings-table td.num { text-align: center; }
+
+.standings-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #111c30;
+  color: #dde3f0;
+}
+
+.standings-table tr:last-child td { border-bottom: none; }
+
+.standings-table tr:hover td { background: #0f1d35; }
+
+.rank-cell {
+  color: #5a6a85;
+  font-size: 0.8rem;
+  font-weight: 600;
+  width: 36px;
+}
+
+.team-name-cell { font-weight: 600; color: #ffffff; }
+
+.pts-cell {
+  font-weight: 700;
+  color: #3b9eff;
+}
+
+.gd-pos { color: #4caf82; }
+.gd-neg { color: #e05c5c; }
+.gd-zero { color: #5a6a85; }
+
+/* ── Match card ─────────────────────────────────────────────── */
+.match-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.match-card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #111c30;
+  transition: background 0.12s;
+}
+
+.match-card:last-child { border-bottom: none; }
+.match-card:hover { background: #0f1d35; }
+
+.match-team { font-weight: 600; color: #ffffff; font-size: 0.9rem; }
+.match-team-a { text-align: right; }
+.match-team-b { text-align: left; }
+
+.match-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 70px;
+}
+
+.score-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.score-placeholder {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #2a3a55;
+  letter-spacing: 2px;
+}
+
+.stage-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5a6a85;
+  background: #111c30;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+}
+
+/* ── Status states ──────────────────────────────────────────── */
+.status { text-align: center; padding: 3rem 0; color: #5a6a85; font-size: 0.9rem; }
+.status.error { color: #e05c5c; }
